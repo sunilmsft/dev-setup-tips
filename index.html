@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Dev Setup Tips</title>
+    <style>
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #7f8c8d;
+            --border: #e0e6ed;
+            --accent: #27ae60;
+            --code-bg: #1e1e2e;
+            --code-text: #cdd6f4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+        header p { opacity: 0.85; font-size: 0.95rem; }
+
+        main {
+            max-width: 860px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .tip-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .tip-card h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tip-card .subtitle {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .tip-card h3 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin: 1.5rem 0 0.5rem 0;
+        }
+
+        .tip-card p, .tip-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-card ul, .tip-card ol {
+            padding-left: 1.5rem;
+        }
+
+        .tip-card ol li {
+            margin-bottom: 0.8rem;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+            font-size: 0.9rem;
+            margin: 0.8rem 0;
+            position: relative;
+        }
+
+        code {
+            font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+            font-size: 0.88rem;
+        }
+
+        .inline-code {
+            background: #eef2f7;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.88rem;
+            color: #c0392b;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--primary-light);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .step-content { flex: 1; }
+        .step-content p { margin-bottom: 0.3rem; }
+
+        .callout {
+            background: #eaf6ff;
+            border-left: 4px solid var(--primary-light);
+            padding: 0.8rem 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .callout.warning {
+            background: #fff8e1;
+            border-color: #f9a825;
+        }
+
+        .links-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .links-list li {
+            padding: 0.4rem 0;
+        }
+
+        .links-list a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .links-list a:hover { text-decoration: underline; }
+
+        .tag {
+            display: inline-block;
+            background: #e8f8f5;
+            color: #1abc9c;
+            padding: 0.15rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .toc {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .toc h3 { margin-bottom: 0.8rem; color: var(--primary); }
+
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .toc li { padding: 0.3rem 0; }
+
+        .toc a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .toc a:hover { text-decoration: underline; }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4rem; }
+            .tip-card { padding: 1.2rem; }
+            pre { font-size: 0.8rem; padding: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>&#128736;&#65039; Dev Setup Tips</h1>
+        <p>Personal reference for setting up tools on a new machine</p>
+    </header>
+
+    <main>
+        <div class="toc">
+            <h3>&#128203; Contents</h3>
+            <ul>
+                <li><a href="#squad">Squad &mdash; AI Multi-Agent Development Team</a></li>
+            </ul>
+        </div>
+
+        <!-- ===== SQUAD ===== -->
+        <div class="tip-card" id="squad">
+            <h2>&#129302; Squad <span class="tag">AI Agents</span></h2>
+            <p class="subtitle">Multi-agent orchestration for VS Code &amp; GitHub Copilot &mdash; your AI development team that lives in your repo</p>
+
+            <h3>What is Squad?</h3>
+            <p>Squad lets you describe what you're building, then coordinates a team of AI specialist agents that work in parallel. You stay in charge &mdash; agents fan out, do the work, and you review. It's GitHub-native (stored in <code class="inline-code">.squad/</code>), has persistent memory across sessions, and built-in governance.</p>
+
+            <h3>Prerequisites</h3>
+            <ul>
+                <li><a href="https://nodejs.org" target="_blank">Node.js</a> (LTS recommended)</li>
+                <li><a href="https://code.visualstudio.com" target="_blank">VS Code</a> with <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat" target="_blank">GitHub Copilot Chat</a></li>
+                <li>Optional: Install <a href="https://aka.ms/agency" target="_blank">Agency</a> (not required but recommended)</li>
+            </ul>
+
+            <h3>Quick Setup</h3>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <div class="step-content">
+                    <p><strong>Install the Squad CLI globally</strong></p>
+                    <pre>npm i -g @bradygaster/squad-cli@insider</pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <div class="step-content">
+                    <p><strong>Navigate to your project folder</strong></p>
+                    <p>Make sure the folder has some code or at least a file describing what you want to build. This helps Squad set up the right team.</p>
+                    <pre>cd your-project-folder</pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <div class="step-content">
+                    <p><strong>Initialize Squad in your project</strong></p>
+                    <p>This generates a <code class="inline-code">.squad/</code> directory with your team configuration.</p>
+                    <pre>squad init</pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <div class="step-content">
+                    <p><strong>Start working with your Squad</strong></p>
+                    <p>Use either of these commands in VS Code's Copilot Chat:</p>
+                    <pre>agency copilot --agent squad --yolo</pre>
+                    <p>Or without Agency:</p>
+                    <pre>copilot --agent squad --yolo</pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="step-number">5</span>
+                <div class="step-content">
+                    <p><strong>Tell it to cast your team</strong></p>
+                    <p>Describe your project and Squad will create specialist agents tailored to your needs.</p>
+                </div>
+            </div>
+
+            <div class="callout">
+                <strong>&#128161; Tip:</strong> A sentence or two describing your project is enough to start. You can refine the team later. Squad remembers decisions and conventions across sessions.
+            </div>
+
+            <div class="callout warning">
+                <strong>&#9888;&#65039; Note:</strong> Squad is currently in <strong>Alpha</strong> (v0.9.1) &mdash; expect rapid changes.
+            </div>
+
+            <h3>Optional: Teams Integration (Dispatch)</h3>
+            <p>If you want Squad to work in Microsoft Teams, set up <a href="https://github.com/coreai-microsoft/dispatch-insiders" target="_blank">Dispatch</a>. From your Squad session, tell it to review the Dispatch repo &mdash; it may give you a few commands to run in a new terminal to spin up the agent listener.</p>
+
+            <h3>Useful Links</h3>
+            <ul class="links-list">
+                <li>&#128214; <a href="https://bradygaster.github.io/squad/docs/get-started/installation/" target="_blank">Official Docs &mdash; Getting Started</a></li>
+                <li>&#128230; <a href="https://www.npmjs.com/package/@bradygaster/squad-cli" target="_blank">npm &mdash; squad-cli</a></li>
+                <li>&#128025; <a href="https://github.com/bradygaster/squad" target="_blank">GitHub Repository</a></li>
+                <li>&#128172; <a href="https://github.com/bradygaster/squad/discussions" target="_blank">Community Discussions</a></li>
+                <li>&#128218; <a href="https://bradygaster.github.io/squad/docs/reference/cli/" target="_blank">CLI Reference</a></li>
+                <li>&#128218; <a href="https://bradygaster.github.io/squad/docs/reference/sdk/" target="_blank">SDK Reference</a></li>
+                <li>&#128279; <a href="https://aka.ms/agency" target="_blank">Agency (optional companion tool)</a></li>
+                <li>&#128279; <a href="https://github.com/coreai-microsoft/dispatch-insiders" target="_blank">Dispatch &mdash; Teams Integration</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>Personal dev setup reference &bull; Last updated April 2026</p>
+    </footer>
+</body>
+</html>

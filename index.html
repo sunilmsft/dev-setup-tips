@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-    <title>Dev Setup Tips</title>
+    <title>Dev Setup Tips &mdash; Personal Projects Playbook</title>
     <style>
         :root {
             --primary: #1a5276;
@@ -38,8 +38,37 @@
         header h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
         header p { opacity: 0.85; font-size: 0.95rem; }
 
+        /* Tabs */
+        .tab-nav {
+            display: flex;
+            gap: 2px;
+            overflow-x: auto;
+            padding: 0.5rem 2rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.12);
+            border: none;
+            color: rgba(255,255,255,0.8);
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 8px 8px 0 0;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover { background: rgba(255,255,255,0.2); color: white; }
+        .tab-btn.active { background: var(--bg); color: var(--primary); font-weight: 600; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
         main {
-            max-width: 860px;
+            max-width: 900px;
             margin: 2rem auto;
             padding: 0 1.5rem;
         }
@@ -48,7 +77,7 @@
             background: var(--card-bg);
             border-radius: 12px;
             padding: 2rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
             border-left: 4px solid var(--primary-light);
         }
@@ -57,150 +86,85 @@
             color: var(--primary);
             font-size: 1.4rem;
             margin-bottom: 0.3rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
         }
 
         .tip-card .subtitle {
             color: var(--text-light);
             font-size: 0.9rem;
-            margin-bottom: 1.2rem;
+            margin-bottom: 1rem;
         }
 
         .tip-card h3 {
             color: var(--primary);
-            font-size: 1.1rem;
-            margin: 1.5rem 0 0.5rem 0;
+            font-size: 1.05rem;
+            margin: 1.3rem 0 0.5rem 0;
         }
 
-        .tip-card p, .tip-card li {
-            margin-bottom: 0.5rem;
-        }
+        .tip-card p, .tip-card li { margin-bottom: 0.5rem; }
+        .tip-card ul, .tip-card ol { padding-left: 1.5rem; }
+        .tip-card ol li { margin-bottom: 0.8rem; }
 
-        .tip-card ul, .tip-card ol {
-            padding-left: 1.5rem;
-        }
-
-        .tip-card ol li {
-            margin-bottom: 0.8rem;
-        }
+        a { color: var(--primary-light); }
 
         pre {
             background: var(--code-bg);
             color: var(--code-text);
-            padding: 1rem 1.2rem;
+            padding: 0.8rem 1rem;
             border-radius: 8px;
             overflow-x: auto;
             font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-            font-size: 0.9rem;
-            margin: 0.8rem 0;
-            position: relative;
-        }
-
-        code {
-            font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
             font-size: 0.88rem;
+            margin: 0.6rem 0;
         }
 
-        .inline-code {
+        .ic {
             background: #eef2f7;
-            padding: 0.15rem 0.45rem;
+            padding: 0.12rem 0.4rem;
             border-radius: 4px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
+            font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
             color: #c0392b;
         }
 
-        .step-number {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            background: var(--primary-light);
-            color: white;
-            border-radius: 50%;
-            font-weight: 700;
-            font-size: 0.85rem;
-            margin-right: 0.5rem;
-            flex-shrink: 0;
+        .step { display: flex; align-items: flex-start; margin-bottom: 0.8rem; }
+        .sn {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 26px; height: 26px; background: var(--primary-light); color: white;
+            border-radius: 50%; font-weight: 700; font-size: 0.8rem;
+            margin-right: 0.5rem; flex-shrink: 0;
         }
-
-        .step {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 1rem;
-        }
-
-        .step-content { flex: 1; }
-        .step-content p { margin-bottom: 0.3rem; }
+        .sc { flex: 1; }
+        .sc p { margin-bottom: 0.2rem; }
 
         .callout {
             background: #eaf6ff;
             border-left: 4px solid var(--primary-light);
-            padding: 0.8rem 1rem;
+            padding: 0.7rem 1rem;
             border-radius: 0 8px 8px 0;
-            margin: 1rem 0;
+            margin: 0.8rem 0;
             font-size: 0.9rem;
         }
 
-        .callout.warning {
-            background: #fff8e1;
-            border-color: #f9a825;
-        }
-
-        .links-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .links-list li {
-            padding: 0.4rem 0;
-        }
-
-        .links-list a {
-            color: var(--primary-light);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .links-list a:hover { text-decoration: underline; }
+        .callout.warning { background: #fff8e1; border-color: #f9a825; }
+        .callout.usecase { background: #f0faf0; border-color: var(--accent); }
 
         .tag {
             display: inline-block;
-            background: #e8f8f5;
-            color: #1abc9c;
-            padding: 0.15rem 0.6rem;
+            padding: 0.12rem 0.55rem;
             border-radius: 12px;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 600;
-            margin-left: 0.5rem;
+            margin-left: 0.4rem;
         }
 
-        .toc {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 1.5rem 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        }
+        .tag.essential { background: #fdecea; color: #c0392b; }
+        .tag.recommended { background: #e8f8f5; color: #1abc9c; }
+        .tag.advanced { background: #f0e6ff; color: #8e44ad; }
 
-        .toc h3 { margin-bottom: 0.8rem; color: var(--primary); }
-
-        .toc ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .toc li { padding: 0.3rem 0; }
-
-        .toc a {
-            color: var(--primary-light);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .toc a:hover { text-decoration: underline; }
+        .links-list { list-style: none; padding: 0; }
+        .links-list li { padding: 0.3rem 0; }
+        .links-list a { text-decoration: none; font-weight: 500; }
+        .links-list a:hover { text-decoration: underline; }
 
         footer {
             text-align: center;
@@ -212,113 +176,563 @@
         @media (max-width: 600px) {
             header h1 { font-size: 1.4rem; }
             .tip-card { padding: 1.2rem; }
-            pre { font-size: 0.8rem; padding: 0.8rem; }
+            pre { font-size: 0.78rem; }
+            .tab-nav { padding: 0.5rem 0.5rem 0; }
         }
     </style>
 </head>
 <body>
     <header>
-        <h1>&#128736;&#65039; Dev Setup Tips</h1>
-        <p>Personal reference for setting up tools on a new machine</p>
+        <h1>&#128736;&#65039; Dev Setup Playbook</h1>
+        <p>Everything you need to set up a personal dev environment for side projects, freelance work, and post-corporate building</p>
     </header>
 
+    <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="foundation">&#9881;&#65039; Foundation</button>
+        <button class="tab-btn" data-tab="copilot">&#129302; Copilot &amp; AI</button>
+        <button class="tab-btn" data-tab="mcp">&#128268; MCP Servers</button>
+        <button class="tab-btn" data-tab="prompts">&#128221; Prompts &amp; Skills</button>
+        <button class="tab-btn" data-tab="squad">&#128101; Squad</button>
+        <button class="tab-btn" data-tab="troubleshooting">&#128295; Troubleshooting</button>
+    </nav>
+
     <main>
-        <div class="toc">
-            <h3>&#128203; Contents</h3>
-            <ul>
-                <li><a href="#squad">Squad &mdash; AI Multi-Agent Development Team</a></li>
-            </ul>
+        <!-- ============================================================ -->
+        <!-- TAB: FOUNDATION                                              -->
+        <!-- ============================================================ -->
+        <div id="foundation" class="tab-content active">
+
+            <div class="tip-card">
+                <h2>VS Code <span class="tag essential">Essential</span></h2>
+                <p class="subtitle">Your primary IDE for everything &mdash; web apps, scripts, AI projects, writing, and more</p>
+
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> Every single project. VS Code is the hub where you write code, talk to AI, manage files, run terminals, and connect to services. Even for non-code work like writing HTML pages, planning documents, or quick scripts.
+                </div>
+
+                <h3>Install</h3>
+                <div class="step"><span class="sn">1</span><div class="sc"><p>Download from <a href="https://code.visualstudio.com" target="_blank">code.visualstudio.com</a></p></div></div>
+                <div class="step"><span class="sn">2</span><div class="sc"><p>During install, check <strong>"Add to PATH"</strong> and <strong>"Register Code as editor for supported file types"</strong></p></div></div>
+                <div class="step"><span class="sn">3</span><div class="sc"><p>Open any folder: <span class="ic">File &rarr; Open Folder</span> or from terminal: <span class="ic">code .</span></p></div></div>
+
+                <h3>Key Shortcuts to Know</h3>
+                <ul>
+                    <li><span class="ic">Ctrl+Shift+P</span> &mdash; Command Palette (search any VS Code command)</li>
+                    <li><span class="ic">Ctrl+`</span> &mdash; Toggle integrated terminal</li>
+                    <li><span class="ic">Ctrl+Shift+P &rarr; Developer: Reload Window</span> &mdash; Fix most extension/UI glitches without restarting</li>
+                    <li><span class="ic">Ctrl+,</span> &mdash; Open Settings</li>
+                </ul>
+
+                <div class="callout">
+                    <strong>&#128214; Reference:</strong> <a href="https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf" target="_blank">Official VS Code Keyboard Shortcuts (PDF)</a>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <h2>Node.js &amp; npm <span class="tag essential">Essential</span></h2>
+                <p class="subtitle">Required for most modern dev tools, AI CLIs, MCP servers, and package management</p>
+
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> Installing tools like Squad, MCP servers, Copilot extensions, and building web projects. Almost every modern tool uses npm to install. If a setup guide says <span class="ic">npm install</span>, you need this.
+                </div>
+
+                <h3>Install</h3>
+                <div class="step"><span class="sn">1</span><div class="sc"><p>Download <strong>LTS version</strong> from <a href="https://nodejs.org" target="_blank">nodejs.org</a></p></div></div>
+                <div class="step"><span class="sn">2</span><div class="sc"><p>Run installer with defaults (includes npm)</p></div></div>
+                <div class="step"><span class="sn">3</span><div class="sc">
+                    <p>Verify in a <strong>new</strong> terminal (close/reopen VS Code first):</p>
+                    <pre>node --version
+npm --version</pre>
+                </div></div>
+
+                <div class="callout warning">
+                    <strong>&#9888;&#65039; Common gotcha:</strong> If <span class="ic">node</span> is not recognized after install, it's because VS Code was open during installation. <strong>Close and reopen VS Code</strong> so the terminal picks up the updated PATH. This catches most people the first time.
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <h2>Git &amp; GitHub <span class="tag essential">Essential</span></h2>
+                <p class="subtitle">Version control and cloud hosting for all your projects</p>
+
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> Every project you want to save, share, deploy, or collaborate on. GitHub Pages can host simple websites for free (like this page). Git tracks every change so you can always undo mistakes.
+                </div>
+
+                <h3>Install</h3>
+                <div class="step"><span class="sn">1</span><div class="sc"><p>Download Git from <a href="https://git-scm.com" target="_blank">git-scm.com</a></p></div></div>
+                <div class="step"><span class="sn">2</span><div class="sc"><p>Install GitHub CLI: <a href="https://cli.github.com" target="_blank">cli.github.com</a> (makes repo creation easy from terminal)</p></div></div>
+                <div class="step"><span class="sn">3</span><div class="sc">
+                    <p>Configure your identity:</p>
+                    <pre>git config --global user.name "Your Name"
+git config --global user.email "your-personal@email.com"</pre>
+                </div></div>
+                <div class="step"><span class="sn">4</span><div class="sc">
+                    <p>Authenticate GitHub CLI:</p>
+                    <pre>gh auth login</pre>
+                </div></div>
+
+                <div class="callout">
+                    <strong>&#128161; Tip:</strong> Use your <strong>personal GitHub account</strong> (not corporate EMU). This ensures all your repos, stars, and contributions stay with you.
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <h2>PowerShell Setup <span class="tag recommended">Recommended</span></h2>
+                <p class="subtitle">Fix execution policy so scripts and tools actually run</p>
+
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> The first time you try to run a script and get a red "execution policy" error. Windows blocks scripts by default for security. This one-time fix unblocks all your dev tools.
+                </div>
+
+                <p>Run this once in PowerShell (as yourself, no admin needed):</p>
+                <pre>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</pre>
+                <p>This allows locally-created scripts to run while still blocking untrusted downloaded scripts.</p>
+            </div>
+
+            <div class="tip-card">
+                <h2>Workspace Strategy <span class="tag recommended">Recommended</span></h2>
+                <p class="subtitle">How to organize your projects for maximum AI effectiveness</p>
+
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> When you're juggling multiple projects and want Copilot to have the right context for each one. Also useful for reusing prompt files and skills across projects.
+                </div>
+
+                <ul>
+                    <li><strong>One folder per project</strong> &mdash; each with its own Git repo</li>
+                    <li><strong>Multi-root workspaces</strong> &mdash; add related projects to one VS Code window via <span class="ic">File &rarr; Add Folder to Workspace</span>. Copilot can see all folders at once.</li>
+                    <li><strong>Keep projects on GitHub</strong> &mdash; not just local. Enables deployment, backup, and sharing.</li>
+                    <li><strong>Copy useful prompts/skills between projects</strong> instead of recreating them</li>
+                </ul>
+            </div>
         </div>
 
-        <!-- ===== SQUAD ===== -->
-        <div class="tip-card" id="squad">
-            <h2>&#129302; Squad <span class="tag">AI Agents</span></h2>
-            <p class="subtitle">Multi-agent orchestration for VS Code &amp; GitHub Copilot &mdash; your AI development team that lives in your repo</p>
+        <!-- ============================================================ -->
+        <!-- TAB: COPILOT & AI                                            -->
+        <!-- ============================================================ -->
+        <div id="copilot" class="tab-content">
 
-            <h3>What is Squad?</h3>
-            <p>Squad lets you describe what you're building, then coordinates a team of AI specialist agents that work in parallel. You stay in charge &mdash; agents fan out, do the work, and you review. It's GitHub-native (stored in <code class="inline-code">.squad/</code>), has persistent memory across sessions, and built-in governance.</p>
+            <div class="tip-card">
+                <h2>GitHub Copilot <span class="tag essential">Essential</span></h2>
+                <p class="subtitle">AI pair programmer that writes code, generates files, runs commands, and answers questions &mdash; right inside VS Code</p>
 
-            <h3>Prerequisites</h3>
-            <ul>
-                <li><a href="https://nodejs.org" target="_blank">Node.js</a> (LTS recommended)</li>
-                <li><a href="https://code.visualstudio.com" target="_blank">VS Code</a> with <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat" target="_blank">GitHub Copilot Chat</a></li>
-                <li>Optional: Install <a href="https://aka.ms/agency" target="_blank">Agency</a> (not required but recommended)</li>
-            </ul>
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> Constantly. Ask it to build a website, write a script, debug an error, generate a document, create a project structure, or explain code. It's like having a senior developer available 24/7. You've been using it to build your retirement toolkit and this very page.
+                </div>
 
-            <h3>Quick Setup</h3>
+                <h3>Setup</h3>
+                <div class="step"><span class="sn">1</span><div class="sc"><p>Open VS Code &rarr; Extensions (<span class="ic">Ctrl+Shift+X</span>)</p></div></div>
+                <div class="step"><span class="sn">2</span><div class="sc"><p>Search <strong>"GitHub Copilot"</strong> and install <strong>GitHub Copilot Chat</strong> (by GitHub)</p></div></div>
+                <div class="step"><span class="sn">3</span><div class="sc"><p>Sign in with your <strong>personal GitHub account</strong></p></div></div>
+                <div class="step"><span class="sn">4</span><div class="sc"><p>Open chat: <span class="ic">Ctrl+Shift+I</span> or click the Copilot icon in the sidebar</p></div></div>
 
-            <div class="step">
-                <span class="step-number">1</span>
-                <div class="step-content">
-                    <p><strong>Install the Squad CLI globally</strong></p>
+                <h3>Copilot Plans (Post-Microsoft)</h3>
+                <ul>
+                    <li><strong>Copilot Free</strong> &mdash; limited completions per month, good for light use</li>
+                    <li><strong>Copilot Pro ($10/mo)</strong> &mdash; unlimited completions, priority access to latest models, multiple model choice</li>
+                    <li><strong>Copilot Pro+($39/mo)</strong> &mdash; agent mode, higher usage limits</li>
+                </ul>
+
+                <h3>Recommended Models</h3>
+                <p>In the Copilot chat dropdown, you can pick which AI model to use:</p>
+                <ul>
+                    <li><strong>Claude Opus 4</strong> &mdash; best for complex multi-step tasks, deep reasoning</li>
+                    <li><strong>Claude Sonnet 4</strong> &mdash; great general purpose, faster than Opus</li>
+                    <li><strong>GPT-4o</strong> &mdash; strong for quick questions and broad knowledge</li>
+                </ul>
+
+                <h3>Modes That Matter</h3>
+                <ul>
+                    <li><strong>Ask mode</strong> &mdash; read-only, answers questions but won't change files</li>
+                    <li><strong>Edit mode</strong> &mdash; modifies specific files you point it to</li>
+                    <li><strong>Agent mode</strong> &mdash; full autonomy: creates files, runs commands, installs tools. This is what you've been using.</li>
+                </ul>
+
+                <div class="callout">
+                    <strong>&#128161; Power move:</strong> Type <span class="ic">export learnings</span> in Copilot chat before ending a long session. It saves your session context to memory so you can pick up where you left off next time.
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <h2>Copilot Custom Instructions <span class="tag recommended">Recommended</span></h2>
+                <p class="subtitle">Tell Copilot your preferences once so it follows them in every conversation</p>
+
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> When you find yourself repeating the same instructions ("use vanilla JS, no frameworks", "keep it simple", "I prefer PowerShell"). Set it once, and every Copilot session follows your style automatically.
+                </div>
+
+                <h3>How to Set Up</h3>
+                <p>Create a file at the root of your project:</p>
+                <pre>.github/copilot-instructions.md</pre>
+                <p>Example content:</p>
+                <pre># Project Instructions
+- Use vanilla JavaScript, no frameworks
+- Keep HTML in single files with embedded CSS/JS
+- Use localStorage for persistence
+- Target modern browsers only
+- Prefer simple, readable code over clever abstractions</pre>
+
+                <h3>Resources</h3>
+                <ul class="links-list">
+                    <li>&#128214; <a href="https://code.visualstudio.com/docs/copilot/customization/overview" target="_blank">VS Code &mdash; Customize Copilot</a></li>
+                    <li>&#128214; <a href="https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions" target="_blank">GitHub &mdash; Repository Instructions</a></li>
+                    <li>&#128161; <a href="https://github.com/github/awesome-copilot/tree/main/instructions" target="_blank">awesome-copilot &mdash; Instruction Examples</a></li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <h2>MarkItDown <span class="tag recommended">Recommended</span></h2>
+                <p class="subtitle">Convert PDFs, Word docs, PowerPoints, and images into Markdown that Copilot can read</p>
+
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> When you have a PDF contract, a Word doc with notes, or a PowerPoint deck and want to ask Copilot questions about it or incorporate the content into a project. Copilot can't read binary files directly &mdash; this converts them to text it can understand.
+                </div>
+
+                <h3>Install</h3>
+                <pre>pip install markitdown[all]</pre>
+                <p>(Requires <a href="https://www.python.org/downloads/" target="_blank">Python</a>)</p>
+
+                <h3>Usage</h3>
+                <pre># From terminal
+markitdown "my-document.pdf" > output.md
+
+# Or via Python script
+python -c "from markitdown import MarkItDown; m=MarkItDown(); print(m.convert('file.pdf').text_content)"</pre>
+
+                <div class="callout warning">
+                    <strong>&#9888;&#65039; Note:</strong> Doesn't work on ARM64 machines (Surface Pro X, etc.)
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB: MCP SERVERS                                             -->
+        <!-- ============================================================ -->
+        <div id="mcp" class="tab-content">
+
+            <div class="tip-card">
+                <h2>What Are MCP Servers? <span class="tag essential">Essential Concept</span></h2>
+                <p class="subtitle">Plugins that give Copilot superpowers &mdash; access to databases, APIs, file systems, and external services</p>
+
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> When you want Copilot to interact with something beyond your local files. Examples: query a database, manage a GitHub project board, search the web, convert documents, or access any API. MCP (Model Context Protocol) is the standard way to extend AI assistants.
+                </div>
+
+                <h3>How MCP Works</h3>
+                <ul>
+                    <li>MCP servers are <strong>config-based, not installed software</strong> &mdash; you add a JSON snippet and VS Code connects to them</li>
+                    <li>They can be scoped to a <strong>workspace</strong> (per-project) or <strong>user-level</strong> (always available)</li>
+                    <li>Each MCP server <strong>consumes Copilot's context budget</strong> &mdash; only enable what you need for the current project</li>
+                </ul>
+
+                <h3>Config Location (Windows)</h3>
+                <p><strong>User-level</strong> (applies everywhere):</p>
+                <pre>C:\Users\&lt;you&gt;\AppData\Roaming\Code\User\mcp.json</pre>
+                <p><strong>Workspace-level</strong> (per project):</p>
+                <pre>&lt;project&gt;\.vscode\mcp.json</pre>
+
+                <h3>Manage MCP Servers</h3>
+                <pre>Ctrl+Shift+P &rarr; MCP: List Servers</pre>
+                <p>This lets you view, start, stop, and debug all connected MCP servers.</p>
+
+                <h3>Resources</h3>
+                <ul class="links-list">
+                    <li>&#128214; <a href="https://code.visualstudio.com/docs/copilot/chat/mcp-servers" target="_blank">VS Code &mdash; Use MCP Servers (Official)</a></li>
+                    <li>&#128214; <a href="https://modelcontextprotocol.io/" target="_blank">MCP Specification &mdash; modelcontextprotocol.io</a></li>
+                    <li>&#128270; <a href="https://github.com/modelcontextprotocol/servers" target="_blank">MCP Servers Directory (GitHub)</a></li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <h2>Useful MCP Servers for Personal Projects</h2>
+                <p class="subtitle">Curated list of MCP servers that work without any corporate account</p>
+
+                <h3>&#127760; Web Search &amp; Browsing</h3>
+                <p>Let Copilot search the internet and read web pages for current information.</p>
+
+                <h3>&#128193; Filesystem</h3>
+                <p>Give Copilot controlled access to read/write specific folders. Useful when working with files outside the current workspace.</p>
+
+                <h3>&#128025; GitHub</h3>
+                <p>Manage issues, PRs, repos, and project boards directly from Copilot chat. Great for managing your personal projects.</p>
+
+                <h3>&#128450; SQLite / PostgreSQL</h3>
+                <p>Query and manage databases from Copilot. Useful for personal apps that need a backend.</p>
+
+                <h3>&#128221; MarkItDown (as MCP)</h3>
+                <p>The same document converter, but as an MCP server so Copilot can invoke it automatically when it encounters documents.</p>
+
+                <div class="callout">
+                    <strong>&#128161; Best Practice:</strong> Start with zero MCP servers. Add one only when you have a specific need. Each one adds overhead to Copilot's context window and can slow down responses.
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <h2>Example: Adding an MCP Server</h2>
+                <p class="subtitle">Step-by-step pattern for any MCP server</p>
+
+                <div class="step"><span class="sn">1</span><div class="sc">
+                    <p>Open your MCP config:</p>
+                    <pre>Ctrl+Shift+P &rarr; "Preferences: Open User Settings (JSON)"</pre>
+                    <p>Or edit <span class="ic">mcp.json</span> directly</p>
+                </div></div>
+                <div class="step"><span class="sn">2</span><div class="sc">
+                    <p>Add the server config (example: a generic npx-based server):</p>
+<pre>{
+  "servers": {
+    "server-name": {
+      "command": "npx",
+      "args": ["-y", "@package/name", "mcp"],
+      "tools": ["*"]
+    }
+  }
+}</pre>
+                </div></div>
+                <div class="step"><span class="sn">3</span><div class="sc">
+                    <p>Reload VS Code: <span class="ic">Ctrl+Shift+P &rarr; Developer: Reload Window</span></p>
+                </div></div>
+                <div class="step"><span class="sn">4</span><div class="sc">
+                    <p>Verify: <span class="ic">Ctrl+Shift+P &rarr; MCP: List Servers</span> &mdash; your server should show as running</p>
+                </div></div>
+
+                <div class="callout warning">
+                    <strong>&#9888;&#65039; If it breaks:</strong> Paste the full error into Copilot chat and ask it to fix it. Or remove the entry from <span class="ic">mcp.json</span> and reload.
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB: PROMPTS & SKILLS                                        -->
+        <!-- ============================================================ -->
+        <div id="prompts" class="tab-content">
+
+            <div class="tip-card">
+                <h2>Prompt Files (.prompt.md) <span class="tag recommended">Recommended</span></h2>
+                <p class="subtitle">Reusable instructions you can invoke with a slash command &mdash; like macros for Copilot</p>
+
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> When you find yourself typing the same instructions repeatedly. Example: "Create a new HTML page with my standard structure" or "Set up a new project with Git and push to GitHub". Write it once as a prompt file, then just type <span class="ic">/create-page</span>.
+                </div>
+
+                <h3>How It Works</h3>
+                <ul>
+                    <li>Create files ending in <span class="ic">.prompt.md</span></li>
+                    <li>Save them in <span class="ic">&lt;project&gt;/.github/prompts/</span></li>
+                    <li>Invoke via <span class="ic">/filename</span> in Copilot chat (without the .prompt.md extension)</li>
+                </ul>
+
+                <div class="callout warning">
+                    <strong>&#9888;&#65039; Important:</strong> Files <strong>must</strong> end in <span class="ic">.prompt.md</span> &mdash; not <span class="ic">.md</span> alone. Otherwise the <span class="ic">/</span> command won't find them.
+                </div>
+
+                <h3>Example: Project Scaffolding Prompt</h3>
+                <p>File: <span class="ic">.github/prompts/new-html-project.prompt.md</span></p>
+<pre>Create a new single-file HTML project with:
+- Embedded CSS and vanilla JavaScript
+- Responsive design with Segoe UI font
+- A clean header with project title
+- localStorage for any user state
+- robots.txt with Disallow: /
+- Initialize git repo and push to GitHub under sunilmsft/</pre>
+
+                <p>Usage in Copilot chat:</p>
+                <pre>/new-html-project</pre>
+
+                <h3>Example: Daily Status Prompt</h3>
+                <p>File: <span class="ic">.github/prompts/daily-status.prompt.md</span></p>
+<pre>Generate a status update document with:
+- What I accomplished today
+- Blockers or risks
+- Plan for tomorrow
+Ask me for each section before generating.</pre>
+            </div>
+
+            <div class="tip-card">
+                <h2>Copilot Skills <span class="tag advanced">Advanced</span></h2>
+                <p class="subtitle">Persistent capabilities you install once and Copilot uses automatically</p>
+
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> When you want Copilot to always have a certain capability available &mdash; not just in one project, but everywhere. Skills are like "plugins for Copilot's brain."
+                </div>
+
+                <h3>Context Fork Skill</h3>
+                <p>Forks your current conversation into a new session without losing context. Prevents the conversation from getting too long and degrading quality.</p>
+                <pre>git clone https://github.com/ATMueller/copilot-skill-context-fork.git "$HOME\.copilot\skills\context-fork"</pre>
+
+                <div class="callout">
+                    <strong>&#128161; When to use:</strong> When you've been in a long Copilot session and responses start getting worse. Fork the context to start fresh while keeping the key decisions.
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <h2>Copilot Productivity Patterns <span class="tag recommended">Recommended</span></h2>
+                <p class="subtitle">Real-world workflows that make Copilot dramatically more useful</p>
+
+                <h3>&#128204; Generate project structures</h3>
+                <p>"Create a folder structure for an e-commerce side project with a frontend, backend, and shared types"</p>
+
+                <h3>&#128196; Create documents from context</h3>
+                <p>"Look at the code in this repo and generate a README.md with setup instructions, features, and architecture overview"</p>
+
+                <h3>&#128736;&#65039; Automate repetitive tasks</h3>
+                <p>"Read this CSV file and create an HTML page that displays the data as a sortable table"</p>
+
+                <h3>&#128270; Debug by pasting errors</h3>
+                <p>Copy any error message into chat and ask "what's wrong and how do I fix it?" &mdash; Copilot reads the error, checks your code, and suggests fixes.</p>
+
+                <h3>&#128218; Learn new technologies</h3>
+                <p>"I want to build a REST API with Node.js and Express. Walk me through the setup step by step and create the starter code."</p>
+
+                <h3>&#128190; Export learnings before ending sessions</h3>
+                <p>Type <span class="ic">export learnings</span> to save session context to Copilot's memory. Next session can pick up where you left off.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB: SQUAD                                                   -->
+        <!-- ============================================================ -->
+        <div id="squad" class="tab-content">
+
+            <div class="tip-card">
+                <h2>&#129302; Squad <span class="tag advanced">Advanced</span></h2>
+                <p class="subtitle">A team of AI specialist agents that work in parallel on your project</p>
+
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> When you have a bigger project and want to work faster. Instead of giving Copilot one task at a time, Squad creates specialist agents (e.g., frontend dev, backend dev, tester) that work simultaneously. You describe what you want, review their output, and approve. Best for projects with multiple moving parts &mdash; like building a full web app with API, frontend, and tests.
+                </div>
+
+                <h3>Prerequisites</h3>
+                <ul>
+                    <li><a href="https://nodejs.org" target="_blank">Node.js</a> LTS (see Foundation tab)</li>
+                    <li>VS Code with GitHub Copilot Chat (see Copilot tab)</li>
+                </ul>
+
+                <h3>Quick Setup</h3>
+                <div class="step"><span class="sn">1</span><div class="sc">
+                    <p><strong>Install the Squad CLI</strong></p>
                     <pre>npm i -g @bradygaster/squad-cli@insider</pre>
-                </div>
-            </div>
-
-            <div class="step">
-                <span class="step-number">2</span>
-                <div class="step-content">
-                    <p><strong>Navigate to your project folder</strong></p>
-                    <p>Make sure the folder has some code or at least a file describing what you want to build. This helps Squad set up the right team.</p>
+                </div></div>
+                <div class="step"><span class="sn">2</span><div class="sc">
+                    <p><strong>Navigate to your project</strong> (have at least a README or description file)</p>
                     <pre>cd your-project-folder</pre>
-                </div>
-            </div>
-
-            <div class="step">
-                <span class="step-number">3</span>
-                <div class="step-content">
-                    <p><strong>Initialize Squad in your project</strong></p>
-                    <p>This generates a <code class="inline-code">.squad/</code> directory with your team configuration.</p>
+                </div></div>
+                <div class="step"><span class="sn">3</span><div class="sc">
+                    <p><strong>Initialize Squad</strong> &mdash; creates a <span class="ic">.squad/</span> directory with team config</p>
                     <pre>squad init</pre>
-                </div>
-            </div>
-
-            <div class="step">
-                <span class="step-number">4</span>
-                <div class="step-content">
-                    <p><strong>Start working with your Squad</strong></p>
-                    <p>Use either of these commands in VS Code's Copilot Chat:</p>
-                    <pre>agency copilot --agent squad --yolo</pre>
-                    <p>Or without Agency:</p>
+                </div></div>
+                <div class="step"><span class="sn">4</span><div class="sc">
+                    <p><strong>Start working</strong> &mdash; <span class="ic">--yolo</span> means auto-approve file changes (skip if you want to review each change)</p>
                     <pre>copilot --agent squad --yolo</pre>
+                </div></div>
+                <div class="step"><span class="sn">5</span><div class="sc">
+                    <p><strong>Cast your team</strong> &mdash; describe your project and Squad creates specialist agents</p>
+                </div></div>
+
+                <div class="callout">
+                    <strong>&#128161; What --yolo does:</strong> Auto-approves file changes without asking you to confirm each one. Faster iteration, but you lose the review step. Use <span class="ic">git diff</span> afterward to see what changed. Remove <span class="ic">--yolo</span> if you want to approve each change.
                 </div>
-            </div>
 
-            <div class="step">
-                <span class="step-number">5</span>
-                <div class="step-content">
-                    <p><strong>Tell it to cast your team</strong></p>
-                    <p>Describe your project and Squad will create specialist agents tailored to your needs.</p>
+                <div class="callout warning">
+                    <strong>&#9888;&#65039; Alpha software (v0.9.1):</strong> Expect breaking changes. But it's already usable for real projects.
                 </div>
+
+                <h3>How It's Different From Regular Copilot</h3>
+                <ul>
+                    <li><strong>Regular Copilot</strong> &mdash; one conversation, one task at a time, context resets between sessions</li>
+                    <li><strong>Squad</strong> &mdash; multiple specialists in parallel, persistent memory across sessions, decisions and conventions saved in your repo</li>
+                </ul>
+
+                <h3>Example Workflow</h3>
+                <p>You: "Build a recipe sharing website with a Node.js API and a React frontend. Include search and user favorites."</p>
+                <p>Squad fans out: one agent builds the API, another builds the React UI, another writes tests, another logs decisions &mdash; all at the same time.</p>
+
+                <h3>Links</h3>
+                <ul class="links-list">
+                    <li>&#128214; <a href="https://bradygaster.github.io/squad/docs/get-started/installation/" target="_blank">Getting Started Guide</a></li>
+                    <li>&#128025; <a href="https://github.com/bradygaster/squad" target="_blank">GitHub Repository</a></li>
+                    <li>&#128230; <a href="https://www.npmjs.com/package/@bradygaster/squad-cli" target="_blank">npm &mdash; squad-cli</a></li>
+                    <li>&#128172; <a href="https://github.com/bradygaster/squad/discussions" target="_blank">Community Discussions</a></li>
+                    <li>&#128218; <a href="https://bradygaster.github.io/squad/docs/reference/cli/" target="_blank">CLI Reference</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB: TROUBLESHOOTING                                         -->
+        <!-- ============================================================ -->
+        <div id="troubleshooting" class="tab-content">
+
+            <div class="tip-card">
+                <h2>&#128295; Common Issues &amp; Fixes</h2>
+                <p class="subtitle">Solutions to problems you'll likely hit during setup</p>
+
+                <h3>&#10060; <span class="ic">node</span> / <span class="ic">npm</span> not recognized</h3>
+                <p><strong>Cause:</strong> VS Code was open when you installed Node.js. The terminal doesn't see the new PATH.</p>
+                <p><strong>Fix:</strong> Close and reopen VS Code entirely. Or open a new terminal with <span class="ic">Ctrl+Shift+`</span>.</p>
+
+                <h3>&#10060; PowerShell "execution policy" error</h3>
+                <p><strong>Cause:</strong> Windows blocks script execution by default.</p>
+                <p><strong>Fix:</strong></p>
+                <pre>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</pre>
+
+                <h3>&#10060; VS Code extensions not loading / UI glitching</h3>
+                <p><strong>Fix:</strong> Reload the window &mdash; fixes most problems without a full restart:</p>
+                <pre>Ctrl+Shift+P &rarr; Developer: Reload Window</pre>
+
+                <h3>&#10060; Copilot responses getting worse over long sessions</h3>
+                <p><strong>Cause:</strong> Context window is full. Copilot loses track of older instructions.</p>
+                <p><strong>Fix:</strong> Type <span class="ic">export learnings</span>, then start a new chat. Or install the <a href="https://github.com/ATMueller/copilot-skill-context-fork" target="_blank">Context Fork skill</a> to branch conversations.</p>
+
+                <h3>&#10060; MCP server won't start</h3>
+                <p><strong>Fix:</strong></p>
+                <ol>
+                    <li>Check <span class="ic">Ctrl+Shift+P &rarr; MCP: List Servers</span> for error details</li>
+                    <li>Paste the error into Copilot chat and ask it to fix it</li>
+                    <li>If stuck: remove the server entry from <span class="ic">mcp.json</span> and reload</li>
+                </ol>
+
+                <h3>&#10060; GitHub Pages shows 404 after push</h3>
+                <p><strong>Causes &amp; fixes:</strong></p>
+                <ul>
+                    <li>Pages takes 1-2 minutes to rebuild &mdash; wait and hard refresh (<span class="ic">Ctrl+Shift+R</span>)</li>
+                    <li>Check repo Settings &rarr; Pages &mdash; make sure source branch and path are correct</li>
+                    <li>Repo must be <strong>public</strong> for free GitHub Pages</li>
+                </ul>
+
+                <h3>&#10060; Git push rejected / authentication failed</h3>
+                <p><strong>Fix:</strong> Re-authenticate:</p>
+                <pre>gh auth login</pre>
+                <p>Choose HTTPS, authenticate in browser, done.</p>
             </div>
 
-            <div class="callout">
-                <strong>&#128161; Tip:</strong> A sentence or two describing your project is enough to start. You can refine the team later. Squad remembers decisions and conventions across sessions.
+            <div class="tip-card">
+                <h2>&#128161; General Debugging Strategy</h2>
+                <p class="subtitle">When something isn't working</p>
+
+                <ol>
+                    <li><strong>Copy the exact error message</strong></li>
+                    <li><strong>Paste it into Copilot chat</strong> and ask "what's wrong and how do I fix it?"</li>
+                    <li>If Copilot can't help, <strong>Google the error</strong> &mdash; Stack Overflow usually has the answer</li>
+                    <li>If it's a VS Code issue, try <strong>Reload Window</strong> first</li>
+                    <li>If it's a Node/npm issue, try <strong>closing and reopening VS Code</strong></li>
+                    <li>Nuclear option: <strong>uninstall and reinstall VS Code</strong> (fixes auth, extension, and installer issues)</li>
+                </ol>
             </div>
-
-            <div class="callout warning">
-                <strong>&#9888;&#65039; Note:</strong> Squad is currently in <strong>Alpha</strong> (v0.9.1) &mdash; expect rapid changes.
-            </div>
-
-            <h3>Optional: Teams Integration (Dispatch)</h3>
-            <p>If you want Squad to work in Microsoft Teams, set up <a href="https://github.com/coreai-microsoft/dispatch-insiders" target="_blank">Dispatch</a>. From your Squad session, tell it to review the Dispatch repo &mdash; it may give you a few commands to run in a new terminal to spin up the agent listener.</p>
-
-            <h3>Useful Links</h3>
-            <ul class="links-list">
-                <li>&#128214; <a href="https://bradygaster.github.io/squad/docs/get-started/installation/" target="_blank">Official Docs &mdash; Getting Started</a></li>
-                <li>&#128230; <a href="https://www.npmjs.com/package/@bradygaster/squad-cli" target="_blank">npm &mdash; squad-cli</a></li>
-                <li>&#128025; <a href="https://github.com/bradygaster/squad" target="_blank">GitHub Repository</a></li>
-                <li>&#128172; <a href="https://github.com/bradygaster/squad/discussions" target="_blank">Community Discussions</a></li>
-                <li>&#128218; <a href="https://bradygaster.github.io/squad/docs/reference/cli/" target="_blank">CLI Reference</a></li>
-                <li>&#128218; <a href="https://bradygaster.github.io/squad/docs/reference/sdk/" target="_blank">SDK Reference</a></li>
-                <li>&#128279; <a href="https://aka.ms/agency" target="_blank">Agency (optional companion tool)</a></li>
-                <li>&#128279; <a href="https://github.com/coreai-microsoft/dispatch-insiders" target="_blank">Dispatch &mdash; Teams Integration</a></li>
-            </ul>
         </div>
     </main>
 
     <footer>
-        <p>Personal dev setup reference &bull; Last updated April 2026</p>
+        <p>Personal dev setup playbook &bull; Last updated April 2026</p>
     </footer>
+
+    <script>
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
 </body>
 </html>

@@ -259,7 +259,9 @@ npm --version</pre>
                 </div>
 
                 <h3>Install</h3>
-                <div class="step"><span class="sn">1</span><div class="sc"><p>Download Git from <a href="https://git-scm.com" target="_blank">git-scm.com</a></p></div></div>
+                <div class="step"><span class="sn">1</span><div class="sc"><p>Download Git from <a href="https://git-scm.com" target="_blank">git-scm.com</a> &mdash; or install via winget:</p>
+                    <pre>winget install --id Git.Git -e --source winget</pre>
+                </div></div>
                 <div class="step"><span class="sn">2</span><div class="sc"><p>Install GitHub CLI: <a href="https://cli.github.com" target="_blank">cli.github.com</a> (makes repo creation easy from terminal)</p></div></div>
                 <div class="step"><span class="sn">3</span><div class="sc">
                     <p>Configure your identity:</p>
@@ -270,6 +272,12 @@ git config --global user.email "your-personal@email.com"</pre>
                     <p>Authenticate GitHub CLI:</p>
                     <pre>gh auth login</pre>
                 </div></div>
+
+                <h3>Quick Git Actions in VS Code</h3>
+                <ul>
+                    <li><span class="ic">Ctrl+Shift+P &rarr; Git: Clone</span> &mdash; clone a repo without leaving VS Code</li>
+                    <li><span class="ic">git switch branch-name</span> &mdash; the modern way to change branches (replaces the older <span class="ic">git checkout</span>)</li>
+                </ul>
 
                 <div class="callout">
                     <strong>&#128161; Tip:</strong> Use your <strong>personal GitHub account</strong> (not corporate EMU). This ensures all your repos, stars, and contributions stay with you.
@@ -282,6 +290,10 @@ git config --global user.email "your-personal@email.com"</pre>
 
                 <div class="callout usecase">
                     <strong>&#127919; When you'll use this:</strong> The first time you try to run a script and get a red "execution policy" error. Windows blocks scripts by default for security. This one-time fix unblocks all your dev tools.
+                </div>
+
+                <div class="callout warning">
+                    <strong>&#9888;&#65039; Use PowerShell 7, not "Windows PowerShell":</strong> The built-in "Windows PowerShell" (v5.1) is outdated and causes issues with many modern tools. Install <a href="https://github.com/PowerShell/PowerShell/releases" target="_blank">PowerShell 7+</a> (also via <span class="ic">winget install --id Microsoft.Powershell -e --source winget</span>). In VS Code, the terminal dropdown lets you pick which shell to use.
                 </div>
 
                 <p>Run this once in PowerShell (as yourself, no admin needed):</p>
@@ -303,6 +315,10 @@ git config --global user.email "your-personal@email.com"</pre>
                     <li><strong>Keep projects on GitHub</strong> &mdash; not just local. Enables deployment, backup, and sharing.</li>
                     <li><strong>Copy useful prompts/skills between projects</strong> instead of recreating them</li>
                 </ul>
+
+                <div class="callout">
+                    <strong>&#128214; Reference:</strong> <a href="https://reimagined-enigma-gzjzoo1.pages.github.io/vscode-cheat-sheet.html" target="_blank">VS Code Cheat Sheet</a> &mdash; handy one-page reference for shortcuts and features.
+                </div>
             </div>
         </div>
 
@@ -345,11 +361,18 @@ git config --global user.email "your-personal@email.com"</pre>
                     <li><strong>Ask mode</strong> &mdash; read-only, answers questions but won't change files</li>
                     <li><strong>Edit mode</strong> &mdash; modifies specific files you point it to</li>
                     <li><strong>Agent mode</strong> &mdash; full autonomy: creates files, runs commands, installs tools. This is what you've been using.</li>
+                    <li><strong>AUTO mode</strong> &mdash; lets Copilot pick the best model for each prompt. The response header shows which model was used, so you can learn what works best for different tasks.</li>
                 </ul>
 
                 <div class="callout">
                     <strong>&#128161; Power move:</strong> Type <span class="ic">export learnings</span> in Copilot chat before ending a long session. It saves your session context to memory so you can pick up where you left off next time.
                 </div>
+
+                <h3>Copilot Pro Tips</h3>
+                <ul>
+                    <li><strong>Send screenshots</strong> &mdash; paste a screenshot of an error or UI issue directly into Copilot chat. It can read images and help diagnose visual problems.</li>
+                    <li><strong>Create a CONTEXT.md</strong> &mdash; keep a <span class="ic">CONTEXT.md</span> file in each project root documenting key decisions, architecture choices, and conventions. Copilot reads it automatically and stays aligned across sessions &mdash; more persistent than "export learnings" since it lives in the repo.</li>
+                </ul>
             </div>
 
             <div class="tip-card">
@@ -389,7 +412,11 @@ git config --global user.email "your-personal@email.com"</pre>
 
                 <h3>Install</h3>
                 <pre>pip install markitdown[all]</pre>
-                <p>(Requires <a href="https://www.python.org/downloads/" target="_blank">Python</a>)</p>
+                <p>(Requires <a href="https://www.python.org/downloads/" target="_blank">Python 3.11+</a>)</p>
+
+                <div class="callout warning">
+                    <strong>&#9888;&#65039; Key clarification:</strong> MarkItDown is <strong>Python-based</strong> (uses <span class="ic">pip</span> / <span class="ic">uvx</span>), NOT Node.js. This trips people up &mdash; if you see <span class="ic">npm</span> errors when installing, you're using the wrong runtime.
+                </div>
 
                 <h3>Usage</h3>
                 <pre># From terminal
@@ -401,6 +428,21 @@ python -c "from markitdown import MarkItDown; m=MarkItDown(); print(m.convert('f
                 <div class="callout warning">
                     <strong>&#9888;&#65039; Note:</strong> Doesn't work on ARM64 machines (Surface Pro X, etc.)
                 </div>
+
+                <div class="callout warning">
+                    <strong>&#9888;&#65039; Local files only:</strong> MarkItDown works with files on your disk. It does <strong>not</strong> fetch URLs (SharePoint links, web pages, etc.). Download the file first, then convert it.
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <h2>MarkdownPDF Extension <span class="tag recommended">Recommended</span></h2>
+                <p class="subtitle">Convert any Markdown file to a polished PDF &mdash; great for sharing with non-technical people</p>
+
+                <div class="callout usecase">
+                    <strong>&#127919; When you'll use this:</strong> When you've written documentation, a proposal, or notes in Markdown and need to share a PDF with someone who doesn't use VS Code or GitHub.
+                </div>
+
+                <p>Install from VS Code Extensions: search <strong>"Markdown PDF"</strong> by yzane. Then right-click any <span class="ic">.md</span> file &rarr; <strong>Markdown PDF: Export (pdf)</strong>.</p>
             </div>
         </div>
 
@@ -422,6 +464,8 @@ python -c "from markitdown import MarkItDown; m=MarkItDown(); print(m.convert('f
                     <li>MCP servers are <strong>config-based, not installed software</strong> &mdash; you add a JSON snippet and VS Code connects to them</li>
                     <li>They can be scoped to a <strong>workspace</strong> (per-project) or <strong>user-level</strong> (always available)</li>
                     <li>Each MCP server <strong>consumes Copilot's context budget</strong> &mdash; only enable what you need for the current project</li>
+                    <li><strong>Avoid installing multiple MCP servers that do similar things</strong> &mdash; overlapping tools confuse Copilot and waste context</li>
+                    <li>MCP servers <strong>operate under your personal access scope</strong> &mdash; they can access anything you can. Be mindful of what you connect.</li>
                 </ul>
 
                 <h3>Config Location (Windows)</h3>
@@ -497,6 +541,10 @@ python -c "from markitdown import MarkItDown; m=MarkItDown(); print(m.convert('f
                 <div class="callout warning">
                     <strong>&#9888;&#65039; If it breaks:</strong> Paste the full error into Copilot chat and ask it to fix it. Or remove the entry from <span class="ic">mcp.json</span> and reload.
                 </div>
+
+                <div class="callout">
+                    <strong>&#128161; "tools" property error:</strong> If an MCP server won't start and the error mentions the <span class="ic">"tools"</span> property, try removing <span class="ic">"tools": ["*"]</span> from its config entirely. Some servers don't support tool filtering and choke on it.
+                </div>
             </div>
         </div>
 
@@ -544,6 +592,20 @@ python -c "from markitdown import MarkItDown; m=MarkItDown(); print(m.convert('f
 - Blockers or risks
 - Plan for tomorrow
 Ask me for each section before generating.</pre>
+
+                <h3>Example: Document Converter Prompt</h3>
+                <p>File: <span class="ic">.github/prompts/convert-document.prompt.md</span></p>
+<pre>Convert the provided file to clean Markdown using MarkItDown.
+
+Steps:
+1. Run: python scripts/convert_to_markdown.py "$INPUT" -o "Data/$OUTPUT.md"
+2. Clean up the output: fix formatting, remove artifacts
+3. Summarize what the document contains</pre>
+                <p>Usage: <span class="ic">#file:convert-document.prompt.md "C:\Users\you\Downloads\report.pdf"</span></p>
+
+                <div class="callout">
+                    <strong>&#128161; Pattern:</strong> Pair a <span class="ic">.prompt.md</span> file with a helper script in <span class="ic">scripts/</span>. The prompt tells Copilot what to do; the script does the heavy lifting. Reusable across projects.
+                </div>
             </div>
 
             <div class="tip-card">
@@ -635,6 +697,14 @@ Ask me for each section before generating.</pre>
                     <strong>&#9888;&#65039; Alpha software (v0.9.1):</strong> Expect breaking changes. But it's already usable for real projects.
                 </div>
 
+                <h3>Best Practices</h3>
+                <ul>
+                    <li><strong>One squad per project</strong> &mdash; each sitting in the project repo with full context</li>
+                    <li><strong>Only interact with the Squad Leader</strong> &mdash; let it coordinate the other agents. Talking directly to specialists creates confusion.</li>
+                    <li><strong>Works with personal GitHub accounts</strong> &mdash; Squad is publicly available and doesn't require any corporate account, so it works post-Microsoft.</li>
+                    <li><strong>Use SpecKit for specs</strong> &mdash; tell the Squad Leader to install <a href="https://www.npmjs.com/package/@nicoleallen/speckit" target="_blank">speckit</a> and use it to generate the project spec and plan before building.</li>
+                </ul>
+
                 <h3>How It's Different From Regular Copilot</h3>
                 <ul>
                     <li><strong>Regular Copilot</strong> &mdash; one conversation, one task at a time, context resets between sessions</li>
@@ -647,6 +717,7 @@ Ask me for each section before generating.</pre>
 
                 <h3>Links</h3>
                 <ul class="links-list">
+                    <li>&#127775; <a href="https://bradygaster.github.io/squad/docs/get-started/five-minute-start/" target="_blank">5-Minute Start (Recommended First Read)</a></li>
                     <li>&#128214; <a href="https://bradygaster.github.io/squad/docs/get-started/installation/" target="_blank">Getting Started Guide</a></li>
                     <li>&#128025; <a href="https://github.com/bradygaster/squad" target="_blank">GitHub Repository</a></li>
                     <li>&#128230; <a href="https://www.npmjs.com/package/@bradygaster/squad-cli" target="_blank">npm &mdash; squad-cli</a></li>
@@ -686,6 +757,8 @@ Ask me for each section before generating.</pre>
                 <p><strong>Fix:</strong></p>
                 <ol>
                     <li>Check <span class="ic">Ctrl+Shift+P &rarr; MCP: List Servers</span> for error details</li>
+                    <li>If the error mentions <span class="ic">"tools"</span>, try removing the <span class="ic">"tools": ["*"]</span> line from the server config</li>
+                    <li>Check your architecture matches what the server expects: <span class="ic">$env:PROCESSOR_ARCHITECTURE</span></li>
                     <li>Paste the error into Copilot chat and ask it to fix it</li>
                     <li>If stuck: remove the server entry from <span class="ic">mcp.json</span> and reload</li>
                 </ol>
@@ -702,6 +775,16 @@ Ask me for each section before generating.</pre>
                 <p><strong>Fix:</strong> Re-authenticate:</p>
                 <pre>gh auth login</pre>
                 <p>Choose HTTPS, authenticate in browser, done.</p>
+
+                <h3>&#10060; Git clone / push fails with 403 error</h3>
+                <p><strong>Cause:</strong> You don't have write access to the repo (common with repos you didn't create).</p>
+                <p><strong>Fix:</strong> Fork the repo first (on GitHub, click Fork), then clone your fork. Or install <a href="https://cli.github.com" target="_blank">GitHub CLI</a> &mdash; it often fixes SSO and token issues that cause clone failures.</p>
+
+                <h3>&#10060; PowerShell commands fail / scripts behave differently</h3>
+                <p><strong>Cause:</strong> You're using the built-in "Windows PowerShell" (v5.1) instead of PowerShell 7.</p>
+                <p><strong>Fix:</strong> Install PowerShell 7:</p>
+                <pre>winget install --id Microsoft.Powershell -e --source winget</pre>
+                <p>In VS Code, use the terminal dropdown to switch to <strong>pwsh</strong> (PowerShell 7) instead of "Windows PowerShell".</p>
             </div>
 
             <div class="tip-card">
